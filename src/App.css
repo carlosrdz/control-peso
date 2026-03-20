@@ -1,0 +1,375 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  padding: 24px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Header */
+.header {
+  background: var(--accent);
+  color: #fff;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-btn {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 2px solid rgba(255,255,255,0.5);
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.nav-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.nav-btn.active {
+  background: #fff;
+  color: var(--accent);
+  border-color: #fff;
+}
+
+/* Card base */
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+/* Daily Summary */
+.summary-card {
+  background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.summary-title {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.85;
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.summary-calories {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  margin: 0 0 4px;
+}
+
+.summary-goal-text {
+  font-size: 14px;
+  opacity: 0.8;
+  margin: 0 0 20px;
+}
+
+.progress-bar-wrap {
+  background: rgba(255,255,255,0.25);
+  border-radius: 99px;
+  height: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 99px;
+  background: #fff;
+  transition: width 0.4s ease;
+  min-width: 4px;
+}
+
+.summary-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.summary-over {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+/* Calorie Goal */
+.goal-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.goal-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+  background: var(--bg);
+  color: var(--text-h);
+  transition: border-color 0.2s;
+}
+
+.goal-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Add Food */
+.add-food-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--text-h);
+  transition: border-color 0.2s;
+}
+
+.form-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-row input.calories-input {
+  max-width: 110px;
+  flex: 0 0 110px;
+}
+
+.category-select {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.category-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Buttons */
+.btn-primary {
+  padding: 10px 20px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Food List */
+.food-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.food-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--code-bg);
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+
+.food-item:hover {
+  background: var(--accent-bg);
+}
+
+.food-category-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.food-info {
+  flex: 1;
+  text-align: left;
+}
+
+.food-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-h);
+  display: block;
+}
+
+.food-category-label {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.food-calories {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 60px;
+  text-align: right;
+}
+
+.food-remove-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.food-remove-btn:hover {
+  color: #ef4444;
+  background: rgba(239,68,68,0.1);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text);
+  font-size: 15px;
+  padding: 20px 0;
+}
+
+/* History */
+.history-day {
+  margin-bottom: 16px;
+}
+
+.history-day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-day-date {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.history-day-total {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.history-day-total.over {
+  color: #ef4444;
+}
+
+.history-empty {
+  text-align: center;
+  color: var(--text);
+  font-size: 15px;
+  padding: 32px 0;
+}
+
+/* Category colors */
+.cat-desayuno { background: #f59e0b; }
+.cat-almuerzo { background: #10b981; }
+.cat-cena { background: #6366f1; }
+.cat-merienda { background: #ec4899; }
+.cat-bebida { background: #3b82f6; }
+.cat-otro { background: #9ca3af; }
+
+@media (max-width: 480px) {
+  .form-row {
+    flex-direction: column;
+  }
+  .form-row input.calories-input {
+    max-width: none;
+    flex: 1;
+  }
+  .summary-calories {
+    font-size: 44px;
+  }
+}
